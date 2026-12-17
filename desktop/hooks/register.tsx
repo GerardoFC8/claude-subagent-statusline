@@ -51,7 +51,10 @@ export function filledCells(percent: number, cells: number): number {
   return p > 0 && filled === 0 ? 1 : filled
 }
 
-export const levelColor = (p: number) => (p >= 80 ? 'error' : p >= 50 ? 'warning' : 'success')
+// the empty part of a bar: grey at 30% opacity
+export const RAIL = '#8080804d'
+
+export const levelColor =(p: number) => (p >= 80 ? 'error' : p >= 50 ? 'warning' : 'success')
 
 const NO_FOLDER = 'sin carpeta'
 
@@ -193,10 +196,12 @@ export const register: Register = on => {
     const failed = rows.filter(a => a.status === 'failed' || a.status === 'killed').length
 
     // the bar is drawn with Boxes, not █ and ░: the desktop's face draws those
-    // two glyphs at different heights and widths, so a text bar looks uneven
+    // two glyphs at different heights and widths, so a text bar looks uneven.
+    // The rail is a see-through grey, so it stays quiet on a dark or light theme
+    // (the theme's `subtle` glares on the dark one)
     const meter = (percent: number, cells: number) => (
       <Box mono width={cells} height={1} alignItems="center" flexShrink={0}>
-        <Box width={cells} height="60%" flexDirection="row" backgroundColor="subtle">
+        <Box width={cells} height="60%" flexDirection="row" backgroundColor={RAIL}>
           <Box width={filledCells(percent, cells)} height="100%" backgroundColor={levelColor(percent)} />
         </Box>
       </Box>

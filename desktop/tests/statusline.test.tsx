@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
-import { prettyModel, projectLabel } from '../hooks/register'
+import { prettyModel, projectLabel, RAIL } from '../hooks/register'
 
 const BAND = {
   plugin: 'subagent-statusline-desktop',
@@ -65,7 +65,7 @@ test('the context bar is drawn with Boxes, not block glyphs', async ($, on) => {
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
   expect(await ui.find({ text: /[█░]/ })).toBeUndefined()
   const boxes = await ui.findAll({ type: 'Box' })
-  const rail = boxes.find(b => b.props.backgroundColor === 'subtle')
+  const rail = boxes.find(b => b.props.backgroundColor === RAIL)
   const fill = boxes.find(b => b.props.backgroundColor === 'success')
   expect(rail?.props.width).toBe(10)
   expect(fill?.props.width).toBe(4)

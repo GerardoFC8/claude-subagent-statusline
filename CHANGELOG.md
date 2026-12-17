@@ -7,6 +7,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## `subagent-statusline-desktop` [0.1.2] — 2026-12-17
+
+### Changed
+
+- **Quieter bar rail.** The empty part of each bar was the theme's `subtle` color, which glared on Desktop's dark theme. It is now grey at 30% opacity (`#8080804d`), dark grey on a dark theme and light grey on a light one, so the colored fill stands out.
+- **Version** of `subagent-statusline-desktop` bumped to `0.1.2` in its `plugin.json` and in `marketplace.json`.
+
+---
+
 ## `subagent-statusline-desktop` [0.1.1] — 2026-12-17
 
 ### Fixed
