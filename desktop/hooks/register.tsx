@@ -44,11 +44,11 @@ export function tokens(n: number): string {
   return `${n}`
 }
 
-export function bar(percent: number, cells: number): { full: string; empty: string } {
+// whole cells filled out of `cells`; anything above 0% shows at least one
+export function filledCells(percent: number, cells: number): number {
   const p = Math.min(100, Math.max(0, percent))
-  let filled = Math.round((p / 100) * cells)
-  if (p > 0 && filled === 0) filled = 1
-  return { full: '█'.repeat(filled), empty: '░'.repeat(cells - filled) }
+  const filled = Math.round((p / 100) * cells)
+  return p > 0 && filled === 0 ? 1 : filled
 }
 
 export const levelColor = (p: number) => (p >= 80 ? 'error' : p >= 50 ? 'warning' : 'success')
@@ -192,12 +192,21 @@ export const register: Register = on => {
     const done = rows.filter(a => a.status === 'completed').length
     const failed = rows.filter(a => a.status === 'failed' || a.status === 'killed').length
 
+    // the bar is drawn with Boxes, not █ and ░: the desktop's face draws those
+    // two glyphs at different heights and widths, so a text bar looks uneven
+    const meter = (percent: number, cells: number) => (
+      <Box mono width={cells} height={1} alignItems="center" flexShrink={0}>
+        <Box width={cells} height="60%" flexDirection="row" backgroundColor="subtle">
+          <Box width={filledCells(percent, cells)} height="100%" backgroundColor={levelColor(percent)} />
+        </Box>
+      </Box>
+    )
+
     const sep = <Text dimColor> │ </Text>
     const dot = <Text dimColor> · </Text>
 
     const effort = prettyEffort(m?.effort)
     const ctx = u?.percent
-    const ctxBar = ctx !== undefined ? bar(ctx, 10) : undefined
 
     const limits = (u?.rateLimits ?? []).filter(l => l.kind === 'five_hour' || l.kind === 'seven_day')
     const limitView = (l: Limit) => {
@@ -214,20 +223,18 @@ export const register: Register = on => {
     const agentRow = (a: AgentRow) => {
       const win = windowFor(a.model, u, m)
       const pct = win > 0 ? (a.tokens / win) * 100 : 0
-      const b = bar(pct, 16)
       const eff = prettyEffort(a.effort)
       const label = a.name ?? (a.type !== 'general-purpose' ? a.type : undefined)
       const desc = a.description.length > descRoom ? a.description.slice(0, descRoom - 1) + '…' : a.description
       return (
-        <Box key={a.id} flexDirection="row">
+        <Box key={a.id} flexDirection="row" alignItems="center">
           <Text dimColor>  ↳ </Text>
           <Text bold color="ide">{prettyModel(a.model)}</Text>
           {eff ? <Text dimColor> ({eff})</Text> : null}
           {label ? <Text>{' · '}{label}</Text> : null}
           {desc ? <Text dimColor wrap="truncate">{' · '}{desc}</Text> : null}
           <Text> </Text>
-          <Text color={levelColor(pct)}>{b.full}</Text>
-          <Text dimColor>{b.empty}</Text>
+          {meter(pct, 16)}
           <Text dimColor>
             {' '}{tokens(a.tokens)}/{tokens(win)} · {duration(now - a.startedAt)}
           </Text>
@@ -237,19 +244,16 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" flexWrap="wrap">
+        <Box flexDirection="row" flexWrap="wrap" alignItems="center">
           <Text bold dimColor={!place || place === NO_FOLDER}>{place || NO_FOLDER} </Text>
           <Text dimColor>[</Text>
           <Text color="claude">{prettyModel(m?.model)}</Text>
           {effort ? <Text dimColor> ({effort})</Text> : null}
           {u?.costUsd !== undefined ? <Text dimColor> · ${u.costUsd.toFixed(2)}</Text> : null}
           <Text dimColor>] </Text>
-          {ctxBar ? (
-            <Text>
-              <Text color={levelColor(ctx!)}>{ctxBar.full}</Text>
-              <Text dimColor>{ctxBar.empty}</Text>
-              <Text color={levelColor(ctx!)}> {ctx}%</Text>
-            </Text>
+          {ctx !== undefined ? meter(ctx, 10) : null}
+          {ctx !== undefined ? (
+            <Text color={levelColor(ctx)}> {ctx}%</Text>
           ) : (
             <Text dimColor>ctx –</Text>
           )}

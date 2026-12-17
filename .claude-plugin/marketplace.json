@@ -28,7 +28,7 @@
     {
       "name": "subagent-statusline-desktop",
       "description": "Claude Desktop (Code tab) mod: a band above the prompt with project, model, effort, cost, context, elapsed time, sub-agent counters, 5h and weekly usage, and one row per running sub-agent.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Gerardo Franco"
       },

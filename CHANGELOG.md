@@ -7,6 +7,19 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## `subagent-statusline-desktop` [0.1.1] — 2026-12-17
+
+### Fixed
+
+- **Uneven context bars in Claude Desktop.** The band drew its bars with the `█` and `░` glyphs, which Desktop's font draws at different heights and widths, so the bar looked lopsided. The bar on the main row and on each sub-agent row is now drawn with Boxes instead: a grey rail with a colored fill (green, yellow or red by percentage), the same height across, centered on the line. Same cell count as before: 10 on the main row, 16 on each sub-agent row. The terminal's Node statusline is unchanged.
+- **Mod tests** pass `isCollapsed` in the `AbovePrompt` props, which the current mod API requires.
+
+### Changed
+
+- **Version** of `subagent-statusline-desktop` bumped to `0.1.1` in its `plugin.json` and in `marketplace.json`. The Node statusline stays at `0.16.0`.
+
+---
+
 ## [0.16.0] — 2026-10-14
 
 Claude Desktop's Code tab does not draw the `statusLine` command, so this release adds a second plugin to the marketplace that draws the same information there. The Node statusline itself is unchanged.

@@ -8,6 +8,7 @@ const BAND = {
   component: 'AbovePrompt',
   props: {
     hasSurvey: false,
+    isCollapsed: false,
     isWorking: false,
     maxRows: 10,
     bodyColumns: 160,
@@ -47,6 +48,27 @@ test('the band shows context, cost, counters and usage without reset times', asy
   expect(await ui.find({ text: /Week: / })).toBeDefined()
   expect(await ui.find({ text: /reset/ })).toBeUndefined()
   expect(await ui.find({ text: /engine band/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('the context bar is drawn with Boxes, not block glyphs', async ($, on) => {
+  mock.clock(on, { now: Date.parse('2026-10-14T12:00:00Z') })
+  engineBand(on)
+  on('session.measure', ($, e) => ({ changed: e.changed }))
+
+  await $.session.measure({
+    context: { tokens: 84_000, window: 200_000, percent: 42 },
+    rateLimits: [],
+    changed: ['context'],
+  })
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+  expect(await ui.find({ text: /[█░]/ })).toBeUndefined()
+  const boxes = await ui.findAll({ type: 'Box' })
+  const rail = boxes.find(b => b.props.backgroundColor === 'subtle')
+  const fill = boxes.find(b => b.props.backgroundColor === 'success')
+  expect(rail?.props.width).toBe(10)
+  expect(fill?.props.width).toBe(4)
   await ui.unmount()
 })
 
