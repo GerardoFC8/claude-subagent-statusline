@@ -8,9 +8,7 @@ Para la pestaña Code de Claude Desktop, que no dibuja el `statusLine`, el repos
 
 ## Vista previa
 
-```
-my-app [Opus 4.7 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% (reset in 1h 8m) · Week: 4% (reset in 5d 15h)
-```
+<img src="./docs/preview-statusline.svg" alt="my-app [Opus 4.7 (high) · $1.42] barra de contexto 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% (reset in 1h 8m) · Week: 4% (reset in 5d 15h)">
 
 ### Significado de los íconos
 
@@ -30,7 +28,7 @@ my-app [Opus 4.7 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m
 - *Effort level*: entre paréntesis después del modelo aparece el `effort.level` activo (`low`, `medium`, `high`, `xhigh` o `max`). Refleja cambios mid-sesión hechos con `/effort`. Si el modelo no soporta effort, se omite.
 - *Costo estimado*: el sufijo `· $X.XX` muestra el costo total de la sesión en USD, calculado del lado del cliente por Claude Code. Acumula el costo del agente principal **y** todos los sub-agentes lanzados con Task. Si Claude Code no expone `cost`, el sufijo se omite.
 
-**Barra de contexto** (`████░░░░░░ 42%`) — tiene 10 celdas y cambia de color según el porcentaje: verde por debajo del 50%, amarillo entre 50% y 79%, rojo a partir del 80%. Los contadores de sub-agentes (`⚡` `✓` `✗`) y el segmento `⏱` se muestran siempre, incluso cuando los valores son cero.
+**Barra de contexto** (`42%`) — tiene 10 celdas, dibujadas con `█` (usado) y `░` (libre), y cambia de color según el porcentaje: verde por debajo del 50%, amarillo entre 50% y 79%, rojo a partir del 80%. Los contadores de sub-agentes (`⚡` `✓` `✗`) y el segmento `⏱` se muestran siempre, incluso cuando los valores son cero.
 
 **Jerarquía de separadores** — la statusline usa dos tipos de separador con un significado distinto: `│` (barra pesada) marca **secciones** (bracket del modelo / barra y elapsed / contadores / rate limits), mientras que `·` (medio) separa **items dentro de una sección** (entre `⚡ ✓ ✗` y entre `5h` y `Week`).
 
@@ -42,11 +40,7 @@ my-app [Opus 4.7 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m
 
 Además de la statusline agregada, el plugin puede renderizar **una fila por cada sub-agente en ejecución**, cada una encabezada por el **modelo resuelto** en el que corre ese sub-agente (`Opus 4.8`, `Haiku 4.5`, `Sonnet 5`, `Fable 5`…). Usa el segundo contrato de statusline de Claude Code, `subagentStatusLine`: Claude Code envía un único objeto JSON por stdin (`{ ...campos, columns, tasks[] }`) y el plugin imprime una línea `{"id","content"}` por fila.
 
-```
-Sonnet 5 (~medium) · jd-judge-a · Adversarial review of the renderer █░░░░░░░░░░░░░░░ 20k/1M · 1m 12s
-Opus 5 (xhigh) · sdd-apply · Audit the changelog entries █████░░░░░░░░░░░ 310k/1M · 1m 7s
-Haiku 4.5 (high) · Explore · Map the auth module █████████████░░░ 168k/200k · 8m 24s
-```
+<img src="./docs/preview-subagents.svg" alt="Tres filas de sub-agentes: Sonnet 5 (~medium) · jd-judge-a 20k/1M · 1m 12s; Opus 5 (xhigh) · sdd-apply 310k/1M · 1m 7s; Haiku 4.5 (high) · Explore 168k/200k · 8m 24s">
 
 Cada fila combina: el **modelo** (en negrita y cian; si Claude Code no expone el modelo del task, cae al placeholder `⋯`), el **effort** de ese sub-agente entre paréntesis (ver más abajo), el **nombre** del sub-agente cuando se puede recuperar (ver más abajo), la **descripción** y una cola de métricas en vivo: la **barra de contexto**, el **contexto usado sobre la ventana** y el **tiempo transcurrido**.
 
@@ -58,7 +52,7 @@ Cada fila combina: el **modelo** (en negrita y cian; si Claude Code no expone el
 
 El effort heredado solo se muestra si ese archivo fue escrito por **Claude Code 2.1.214 o superior**. En versiones anteriores el campo `effort` por task nunca llega, así que su ausencia no significa "hereda de la sesión" y el marcador podría etiquetar mal a un agente que en realidad corre, por ejemplo, en `xhigh`; en esos casos, o si el archivo falta o está dañado, el effort se omite (sin paréntesis vacíos). Después de un `/effort`, las filas de sub-agentes reflejan el cambio en el siguiente refresco de la statusline principal: hay un desfase de un tick.
 
-**Barra de contexto** (`█████░░░░░░░░░░░`) — 16 celdas de ancho fijo que representan la porción de la ventana de contexto que ese sub-agente ya consumió. Es una escala absoluta: dos filas con la misma barra consumieron la misma proporción de su ventana, aunque sus ventanas tengan tamaños distintos. El ancho no cambia entre ticks, así que la fila no salta, y cada tick avanza como máximo una celda. Cualquier consumo distinto de cero llena al menos una celda, para que un sub-agente activo sobre una ventana de 1M no se vea igual que uno que no consumió nada. Si el uso supera la ventana, la barra se satura en 16 celdas y la cifra sigue mostrando el exceso real (`500k/200k`).
+**Barra de contexto** — 16 celdas de ancho fijo (`█` usado, `░` libre) que representan la porción de la ventana de contexto que ese sub-agente ya consumió. Es una escala absoluta: dos filas con la misma barra consumieron la misma proporción de su ventana, aunque sus ventanas tengan tamaños distintos. El ancho no cambia entre ticks, así que la fila no salta, y cada tick avanza como máximo una celda. Cualquier consumo distinto de cero llena al menos una celda, para que un sub-agente activo sobre una ventana de 1M no se vea igual que uno que no consumió nada. Si el uso supera la ventana, la barra se satura en 16 celdas y la cifra sigue mostrando el exceso real (`500k/200k`).
 
 **Contexto usado** (`310k/1M`) — tokens consumidos sobre el tamaño de la ventana, en valores absolutos y no en porcentaje, para que sepas cuánto le queda sin hacer la cuenta. Por debajo de 1000 se muestra el número exacto; a partir de ahí se abrevia en miles y, sobre un millón, en millones con un decimal (`1.5M`). La barra y la cifra aparecen y desaparecen juntas: ambas necesitan que el payload traiga `tokenCount` y un `contextWindowSize` mayor que cero.
 
@@ -85,10 +79,7 @@ claude plugin install claude-subagent-statusline@claude-subagent-statusline
 
 La pestaña Code de Claude Desktop no dibuja el `statusLine` de `settings.json`. Para ver la misma información ahí, el repositorio incluye un segundo plugin, **`subagent-statusline-desktop`** (carpeta [`desktop/`](./desktop)): un *mod* de Claude Code (function hooks) que dibuja una banda encima del prompt.
 
-```
-mi-proyecto [Opus 5.5 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% · Week: 4%
-  ↳ Sonnet 5.5 (medium) · Explore · Map the auth module █████░░░░░░░░░░░ 310k/1M · 1m 7s
-```
+<img src="./docs/preview-desktop.svg" alt="Banda de Desktop: my-app [Opus 5.5 (high) · $1.42] barra de contexto 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% · Week: 4%, y una fila ↳ Sonnet 5.5 (medium) · Explore · Map the auth module 310k/1M · 1m 7s">
 
 ```
 claude plugin marketplace update claude-subagent-statusline
@@ -98,6 +89,7 @@ claude plugin install subagent-statusline-desktop@claude-subagent-statusline
 - **Solo en el escritorio**: en la terminal no dibuja nada, porque ahí ya está la statusline de Node; puedes tener los dos instalados.
 - **Proyecto**: el nombre de la carpeta del repo si la sesión está en uno, si no, el de la carpeta, y `sin carpeta` cuando la sesión se abrió sin carpeta.
 - **Rate limits** sin el tiempo de reset, para que la banda quepa en el ancho del escritorio.
+- **Barras** dibujadas como bloques y no con `█` y `░`, que la fuente del escritorio dibuja con alturas disparejas: un riel gris translúcido con el relleno de color (verde, amarillo o rojo), con las mismas 10 celdas en la fila principal y 16 en cada sub-agente.
 - **Datos**: los lee directo del motor (contexto, costo y rate limits de `session.measure`, modelo y effort de cada request, y la lista de agentes), sin scripts ni archivos de estado. El historial persistente de delegaciones sigue a cargo del plugin de Node.
 - La ventana de contexto de cada sub-agente es una estimación: 200k para Haiku y, para el resto, la misma ventana de la sesión principal.
 

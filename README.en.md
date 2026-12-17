@@ -8,9 +8,7 @@ For Claude Desktop's Code tab, which does not draw the `statusLine`, the reposit
 
 ## Preview
 
-```
-my-app [Opus 4.7 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% (reset in 1h 8m) · Week: 4% (reset in 5d 15h)
-```
+<img src="./docs/preview-statusline.svg" alt="my-app [Opus 4.7 (high) · $1.42] context bar 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% (reset in 1h 8m) · Week: 4% (reset in 5d 15h)">
 
 ### What the icons mean
 
@@ -30,7 +28,7 @@ my-app [Opus 4.7 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m
 - *Effort level*: in parentheses after the model name appears the live `effort.level` (`low`, `medium`, `high`, `xhigh`, or `max`). Reflects mid-session changes made via `/effort`. Omitted when the running model does not support the effort parameter.
 - *Estimated cost*: the `· $X.XX` suffix shows the total session cost in USD, computed client-side by Claude Code. It accumulates every API call in the session — both the main agent **and** every sub-agent launched with the Task tool. If Claude Code does not expose the `cost` field, the suffix is omitted.
 
-**Context bar** (`████░░░░░░ 42%`) — 10 cells wide, color-coded: green below 50%, yellow 50–79%, red 80%+. The sub-agent counters (`⚡` `✓` `✗`) and the `⏱` segment render unconditionally, even when their values are zero.
+**Context bar** (`42%`) — 10 cells wide, drawn with `█` (used) and `░` (free), color-coded: green below 50%, yellow 50–79%, red 80%+. The sub-agent counters (`⚡` `✓` `✗`) and the `⏱` segment render unconditionally, even when their values are zero.
 
 **Separator hierarchy** — the statusline uses two distinct separator characters with different meanings: `│` (heavy bar) marks **section breaks** (model bracket / bar and elapsed / counters / rate limits), while `·` (middle dot) separates **items inside a section** (between `⚡ ✓ ✗` and between `5h` and `Week`).
 
@@ -42,11 +40,7 @@ my-app [Opus 4.7 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m
 
 On top of the aggregate statusline, the plugin can render **one row per running sub-agent**, each leading with the **resolved model** that sub-agent runs on (`Opus 4.8`, `Haiku 4.5`, `Sonnet 5`, `Fable 5`…). It uses Claude Code's second statusline contract, `subagentStatusLine`: Claude Code pipes a single JSON object on stdin (`{ ...baseFields, columns, tasks[] }`) and the plugin writes one `{"id","content"}` line per row.
 
-```
-Sonnet 5 (~medium) · jd-judge-a · Adversarial review of the renderer █░░░░░░░░░░░░░░░ 20k/1M · 1m 12s
-Opus 5 (xhigh) · sdd-apply · Audit the changelog entries █████░░░░░░░░░░░ 310k/1M · 1m 7s
-Haiku 4.5 (high) · Explore · Map the auth module █████████████░░░ 168k/200k · 8m 24s
-```
+<img src="./docs/preview-subagents.svg" alt="Three sub-agent rows: Sonnet 5 (~medium) · jd-judge-a 20k/1M · 1m 12s; Opus 5 (xhigh) · sdd-apply 310k/1M · 1m 7s; Haiku 4.5 (high) · Explore 168k/200k · 8m 24s">
 
 Each row combines: the **model** (bold cyan; falls back to the `⋯` placeholder when Claude Code does not expose the task's model), that sub-agent's **effort** in parentheses (see below), the sub-agent **name** when it can be recovered (see below), the **description**, and a tail of live metrics: the **context bar**, the **context used against the window**, and the **elapsed time**.
 
@@ -58,7 +52,7 @@ Each row combines: the **model** (bold cyan; falls back to the `⋯` placeholder
 
 Inherited effort is shown only when that file was written by **Claude Code 2.1.214 or newer**. On older versions the per-task `effort` field never arrives, so its absence does not mean "inherits the session" and the marker could mislabel an agent that really runs at, say, `xhigh`; in that case, or when the file is missing or corrupt, the effort is omitted (no empty parentheses). After an `/effort` change, sub-agent rows pick it up on the next main statusline refresh: there is a one-tick lag.
 
-**Context bar** (`█████░░░░░░░░░░░`) — a fixed 16-cell bar showing the share of its context window that sub-agent has consumed. It is an absolute scale: two rows with the same bar have consumed the same proportion of their window, even when those windows differ in size. The width never changes between ticks, so the row does not jump, and a tick advances the bar by at most one cell. Any non-zero consumption fills at least one cell, so an active sub-agent on a 1M window never looks identical to one that has consumed nothing. If usage exceeds the window the bar saturates at 16 cells while the figure keeps telling the truth (`500k/200k`).
+**Context bar** — a fixed 16-cell bar (`█` used, `░` free) showing the share of its context window that sub-agent has consumed. It is an absolute scale: two rows with the same bar have consumed the same proportion of their window, even when those windows differ in size. The width never changes between ticks, so the row does not jump, and a tick advances the bar by at most one cell. Any non-zero consumption fills at least one cell, so an active sub-agent on a 1M window never looks identical to one that has consumed nothing. If usage exceeds the window the bar saturates at 16 cells while the figure keeps telling the truth (`500k/200k`).
 
 **Context used** (`310k/1M`) — tokens consumed against the window size, as absolute values rather than a percentage, so you can see the headroom without doing the arithmetic. Counts below 1000 render exactly; above that they abbreviate in thousands, and past a million in millions with one decimal (`1.5M`). The bar and the figure appear and disappear together: both require the payload to carry `tokenCount` and a `contextWindowSize` greater than zero.
 
@@ -85,10 +79,7 @@ claude plugin install claude-subagent-statusline@claude-subagent-statusline
 
 Claude Desktop's Code tab does not draw the `statusLine` from `settings.json`. To get the same information there, the repository ships a second plugin, **`subagent-statusline-desktop`** (folder [`desktop/`](./desktop)): a Claude Code *mod* (function hooks) that draws a band above the prompt.
 
-```
-my-app [Opus 5.5 (high) · $1.42] ████░░░░░░ 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% · Week: 4%
-  ↳ Sonnet 5.5 (medium) · Explore · Map the auth module █████░░░░░░░░░░░ 310k/1M · 1m 7s
-```
+<img src="./docs/preview-desktop.svg" alt="Desktop band: my-app [Opus 5.5 (high) · $1.42] context bar 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: 13% · Week: 4%, and a row ↳ Sonnet 5.5 (medium) · Explore · Map the auth module 310k/1M · 1m 7s">
 
 ```
 claude plugin marketplace update claude-subagent-statusline
@@ -98,6 +89,7 @@ claude plugin install subagent-statusline-desktop@claude-subagent-statusline
 - **Desktop only**: it draws nothing in the terminal, where the Node statusline already is; both can be installed together.
 - **Project**: the repository's folder name when the session is in one, else the folder's, and `sin carpeta` when the session was opened without a folder.
 - **Rate limits** without the reset time, so the band fits the desktop's width.
+- **Bars** drawn as blocks rather than `█` and `░`, which the desktop's font draws at uneven heights: a translucent grey rail with a colored fill (green, yellow or red), the same 10 cells on the main row and 16 on each sub-agent row.
 - **Data**: read straight from the engine (context, cost and rate limits from `session.measure`, model and effort from each request, and the agent list), with no scripts or state files. The persistent delegation history stays with the Node plugin.
 - Each sub-agent's context window is an estimate: 200k for Haiku, and the main session's window for the rest.
 

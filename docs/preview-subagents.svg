@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96">
+  <foreignObject x="0" y="0" width="900" height="96">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="term">
+      <style>
+        .term { box-sizing: border-box; height: 96px; padding: 0 16px; display: flex; flex-direction: column;
+          justify-content: center; gap: 8px; background: #1e1e1e; border-radius: 8px; color: #d4d4d4; white-space: pre;
+          font: 14px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+        .m { font-weight: 700; color: #29b8db; }
+        .d { color: #858585; }
+        .bar { display: inline-flex; width: 16ch; height: 1em; vertical-align: -0.15em; background: rgba(133, 133, 133, 0.3); }
+        .bar i { display: block; height: 100%; background: #858585; }
+      </style>
+      <div><span class="m">Sonnet 5</span><span class="d"> (~medium)</span> · jd-judge-a · Adversarial review of the renderer<span class="d"> <span class="bar"><i style="width: 1ch"></i></span> 20k/1M · 1m 12s</span></div>
+      <div><span class="m">Opus 5</span><span class="d"> (xhigh)</span> · sdd-apply · Audit the changelog entries<span class="d"> <span class="bar"><i style="width: 5ch"></i></span> 310k/1M · 1m 7s</span></div>
+      <div><span class="m">Haiku 4.5</span><span class="d"> (high)</span> · Explore · Map the auth module<span class="d"> <span class="bar"><i style="width: 13ch"></i></span> 168k/200k · 8m 24s</span></div>
+    </div>
+  </foreignObject>
+</svg>

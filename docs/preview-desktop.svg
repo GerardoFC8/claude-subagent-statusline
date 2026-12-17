@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="92" viewBox="0 0 820 92">
+  <foreignObject x="0" y="0" width="820" height="92">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="band">
+      <style>
+        .band { box-sizing: border-box; height: 92px; padding: 0 20px; display: flex; flex-direction: column;
+          justify-content: center; gap: 8px; background: #262624; border: 1px solid #3a3936; border-radius: 14px;
+          color: #e8e6e3; white-space: pre; font: 14px/1.2 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+        .row { display: flex; align-items: center; }
+        .b { font-weight: 700; }
+        .d { color: #9b9893; }
+        .claude { color: #d97757; }
+        .ide { color: #6aa7f0; font-weight: 700; }
+        .ok { color: #5cb85c; }
+        .warn { color: #e5a03a; }
+        .bar { display: inline-flex; margin: 0 0.3em; height: 0.72em; background: rgba(128, 128, 128, 0.3);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .bar i { display: block; height: 100%; background: #5cb85c; }
+      </style>
+      <div class="row"><span class="b">my-app </span><span class="d">[</span><span class="claude">Opus 5.5</span><span class="d"> (high) · $1.42]</span><span class="bar" style="width: 10ch"><i style="width: 4ch"></i></span><span class="ok">42%</span><span class="d"> │ </span>⏱ 14m 32s<span class="d"> │ </span><span class="warn">⚡ 2</span><span class="d"> · </span><span class="ok">✓ 7</span><span class="d"> · </span>✗ 0<span class="d"> │ </span><span class="d">5h: </span><span class="ok">13%</span><span class="d"> · Week: </span><span class="ok">4%</span></div>
+      <div class="row"><span class="d">  ↳ </span><span class="ide">Sonnet 5.5</span><span class="d"> (medium)</span> · Explore<span class="d"> · Map the auth module</span><span class="bar" style="width: 16ch"><i style="width: 5ch"></i></span><span class="d">310k/1M · 1m 7s</span></div>
+    </div>
+  </foreignObject>
+</svg>

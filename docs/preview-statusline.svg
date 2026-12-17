@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="52" viewBox="0 0 1120 52">
+  <foreignObject x="0" y="0" width="1120" height="52">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="term">
+      <style>
+        .term { box-sizing: border-box; height: 52px; padding: 0 16px; display: flex; align-items: center;
+          background: #1e1e1e; border-radius: 8px; color: #d4d4d4; white-space: pre;
+          font: 14px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+        .b { font-weight: 700; color: #f0f0f0; }
+        .g { color: #3fb950; }
+        .bar { display: inline-flex; width: 10ch; height: 1em; vertical-align: -0.15em; background: rgba(63, 185, 80, 0.3); }
+        .bar i { display: block; height: 100%; background: #3fb950; }
+      </style>
+      <div><span class="b">my-app</span> [Opus 4.7 (high) · $1.42] <span class="bar"><i style="width: 4ch"></i></span> 42% │ ⏱ 14m 32s │ ⚡ 2 · ✓ 7 · ✗ 0 │ 5h: <span class="g">13%</span> (reset in 1h 8m) · Week: <span class="g">4%</span> (reset in 5d 15h)</div>
+    </div>
+  </foreignObject>
+</svg>
